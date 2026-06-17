@@ -5,6 +5,9 @@ type User = {
 };
 
 function isAdult(user: User): boolean {
+  if (user.age === undefined) {
+    return false;
+  }
   return user.age >= 18;
 }
 
@@ -12,3 +15,5 @@ const result = isAdult({ id: "u01", name: "John" });
 console.log(result); // ควรได้ false
 
 // Error ที่เจอคือ
+// user.age เป็น optional property (age?: number)
+// TypeScript จะเตือนว่า Object is possibly 'undefined' เพราะ user.age อาจไม่มีค่า
